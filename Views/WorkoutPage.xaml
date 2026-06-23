@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="FitnessTracker.Views.WorkoutPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:FitnessTracker.Controls"
+             xmlns:vm="clr-namespace:FitnessTracker.ViewModels"
+             xmlns:models="clr-namespace:FitnessTracker.Models"
+             x:DataType="{x:Type vm:WorkoutViewModel}"
+             Title="Workouts">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16" Spacing="16">
+
+            <!-- Header -->
+            <Label Text="Workouts"
+                   TextColor="{StaticResource TextPrimary}"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   Margin="0,8,0,0" />
+
+            <!-- Active Workout Tracker Card -->
+            <Border Style="{StaticResource CardStyle}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Active Session"
+                           Style="{StaticResource SectionHeaderStyle}" />
+
+                    <!-- Timer Display -->
+                    <Label Text="{Binding ElapsedTime}"
+                           TextColor="{StaticResource AccentNeon}"
+                           FontSize="52"
+                           FontAttributes="Bold"
+                           CharacterSpacing="-2"
+                           HorizontalOptions="Center" />
+
+                    <!-- Live Stats -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Border Grid.Column="0"
+                                BackgroundColor="{StaticResource SurfaceElevated}"
+                                StrokeShape="RoundRectangle 12"
+                                Stroke="{StaticResource SurfaceBorder}"
+                                Padding="12,10">
+                            <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                <Label Text="{Binding CurrentCalories}"
+                                       TextColor="{StaticResource AccentOrange}"
+                                       FontSize="24"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center" />
+                                <Label Text="KCAL" Style="{StaticResource StatLabelStyle}"
+                                       HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Column="1"
+                                BackgroundColor="{StaticResource SurfaceElevated}"
+                                StrokeShape="RoundRectangle 12"
+                                Stroke="{StaticResource SurfaceBorder}"
+                                Padding="12,10">
+                            <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                <Label Text="{Binding CurrentSteps}"
+                                       TextColor="{StaticResource AccentNeon}"
+                                       FontSize="24"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center" />
+                                <Label Text="STEPS" Style="{StaticResource StatLabelStyle}"
+                                       HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <!-- Workout Type Picker -->
+                    <Picker Title="Select Workout Type"
+                            ItemsSource="{Binding WorkoutTypes}"
+                            SelectedItem="{Binding SelectedWorkoutType}"
+                            TextColor="{StaticResource TextPrimary}"
+                            TitleColor="{StaticResource TextSecondary}"
+                            BackgroundColor="{StaticResource SurfaceElevated}" />
+
+                    <!-- Start/Stop Button -->
+                    <Button Text="{Binding TrackingButtonText}"
+                            Command="{Binding ToggleTrackingCommand}"
+                            BackgroundColor="{StaticResource AccentNeon}"
+                            TextColor="#0D0D1A"
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            CornerRadius="12"
+                            HeightRequest="52" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Workout History -->
+            <Border Style="{StaticResource CardStyle}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="History" Style="{StaticResource SectionHeaderStyle}" />
+
+                    <CollectionView ItemsSource="{Binding WorkoutHistory}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="{x:Type models:WorkoutSession}">
+                                <Grid ColumnDefinitions="44,*,Auto"
+                                      Padding="0,8"
+                                      ColumnSpacing="12">
+                                    <Border Grid.Column="0"
+                                            BackgroundColor="{StaticResource SurfaceElevated}"
+                                            StrokeShape="RoundRectangle 22"
+                                            Stroke="{StaticResource SurfaceBorder}"
+                                            HeightRequest="44" WidthRequest="44">
+                                        <Label Text="{Binding Icon}"
+                                               FontSize="20"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                        <Label Text="{Binding Name}"
+                                               TextColor="{StaticResource TextPrimary}"
+                                               FontSize="15" FontAttributes="Bold" />
+                                        <Label Text="{Binding StartTime, StringFormat='{0:ddd, MMM d · HH:mm}'}"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               FontSize="12" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="End"
+                                                         VerticalOptions="Center" Spacing="2">
+                                        <Label Text="{Binding DurationFormatted}"
+                                               TextColor="{StaticResource AccentNeon}"
+                                               FontSize="14" FontAttributes="Bold"
+                                               HorizontalOptions="End" />
+                                        <Label Text="{Binding CaloriesBurned, StringFormat='{0} kcal'}"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               FontSize="12" HorizontalOptions="End" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <BoxView HeightRequest="16" Color="Transparent" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

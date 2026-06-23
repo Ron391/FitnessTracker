@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="FitnessTracker.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:FitnessTracker"
+    Title="FitnessTracker"
+    xmlns:views="clr-namespace:FitnessTracker.Views"
+Shell.NavBarIsVisible="False"
+BackgroundColor="{StaticResource BackgroundDark}">
+
+    <TabBar>
+        <ShellContent
+            Title="Dashboard"
+            ContentTemplate="{DataTemplate views:DashboardPage}"
+            Route="dashboard">
+            <ShellContent.Icon>
+                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE88A;" Color="{StaticResource AccentNeon}" />
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent
+            Title="Workouts"
+            ContentTemplate="{DataTemplate views:WorkoutPage}"
+            Route="workouts">
+            <ShellContent.Icon>
+                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE3C9;" Color="{StaticResource AccentNeon}" />
+            </ShellContent.Icon>
+        </ShellContent>
+    </TabBar>
+</Shell>
+
+
+
+
+    
+
+   
+

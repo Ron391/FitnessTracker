@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ═══════════════════════════════════════════════
+         PULSETRACK DARK THEME COLOR PALETTE
+         Inspired by: Night-mode fitness apps, OLED dark UI
+    ═══════════════════════════════════════════════ -->
+
+    <!-- Core Background Layers -->
+    <Color x:Key="BackgroundDark">#0D0D1A</Color>
+    <Color x:Key="SurfaceCard">#161628</Color>
+    <Color x:Key="SurfaceElevated">#1F1F38</Color>
+    <Color x:Key="SurfaceBorder">#2A2A4A</Color>
+
+    <!-- Accent Colors -->
+    <Color x:Key="AccentNeon">#00F5A0</Color>       <!-- Primary: Neon Green -->
+    <Color x:Key="AccentNeonDim">#00C47D</Color>    <!-- Neon pressed/dim -->
+    <Color x:Key="AccentPurple">#7B5CF5</Color>     <!-- Secondary: Electric Purple -->
+    <Color x:Key="AccentBlue">#0AAFE6</Color>       <!-- Tertiary: Cyan Blue -->
+    <Color x:Key="AccentOrange">#FF6B35</Color>     <!-- Warning/Calories -->
+    <Color x:Key="AccentRed">#FF3D6B</Color>        <!-- Heart rate / Alert -->
+
+    <!-- Ring Track Colors -->
+    <Color x:Key="RingTrackSteps">#1A3A2A</Color>
+    <Color x:Key="RingTrackCalories">#3A1A10</Color>
+    <Color x:Key="RingTrackActive">#1A1A3A</Color>
+
+    <!-- Text Colors -->
+    <Color x:Key="TextPrimary">#FFFFFF</Color>
+    <Color x:Key="TextSecondary">#8888BB</Color>
+    <Color x:Key="TextMuted">#444466</Color>
+    <Color x:Key="TextAccent">#00F5A0</Color>
+
+    <!-- Chart Colors -->
+    <Color x:Key="ChartBarActive">#00F5A0</Color>
+    <Color x:Key="ChartBarInactive">#1F1F38</Color>
+    <Color x:Key="ChartBarToday">#7B5CF5</Color>
+
+    <!-- Gradient Stops -->
+    <Color x:Key="GradientStart">#0D0D1A</Color>
+    <Color x:Key="GradientEnd">#161628</Color>
+
+</ResourceDictionary>
